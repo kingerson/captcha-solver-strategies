@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax Portal - Verify Identity</title>
+  <style>
+    .captcha-box { border: 1px solid #ccc; padding: 15px; margin: 10px 0; background: #f9f9f9; }
+    .captcha-box img { display: block; margin-bottom: 10px; border: 1px solid #999; }
+    .captcha-box input { width: 200px; padding: 5px; }
+    .captcha-box a { font-size: 12px; color: #0066cc; }
+  </style>
+</head>
+<body>
+  <div class="portal-header">
+    <h1>Government Tax Portal</h1>
+    <p>Verify your identity to continue</p>
+  </div>
+  <form id="verifyForm" method="POST" action="/verify">
+    <div class="form-group">
+      <label for="taxId">Tax ID Number</label>
+      <input type="text" id="taxId" name="tax_id" required pattern="[0-9]{9}">
+    </div>
+    <div class="form-group">
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="date_of_birth" required>
+    </div>
+    <div class="captcha-box">
+      <label>Enter the characters shown below:</label>
+      <img src="/captcha/generate?id=sess_8f7a3b2c1d" alt="CAPTCHA verification image" id="captcha-image" width="200" height="60">
+      <a href="#" onclick="document.getElementById('captcha-image').src='/captcha/generate?id='+Date.now(); return false;">Refresh CAPTCHA</a>
+      <input type="text" id="captcha-input" name="captcha_response" placeholder="Enter CAPTCHA text" required autocomplete="off">
+      <input type="hidden" name="captcha_session" value="sess_8f7a3b2c1d">
+    </div>
+    <button type="submit" class="btn-verify">Verify Identity</button>
+  </form>
+</body>
+</html>

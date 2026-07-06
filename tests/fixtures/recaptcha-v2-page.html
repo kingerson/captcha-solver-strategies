@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Legacy Portal</title>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div class="container">
+    <div class="login-box">
+      <h2>Sign In</h2>
+      <form id="loginForm" method="POST" action="/api/auth/login">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <input type="hidden" name="_csrf" value="a1b2c3d4e5f6">
+        <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-callback="onRecaptchaSuccess"></div>
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+        <textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea>
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+      <p class="forgot-link"><a href="/forgot-password">Forgot password?</a></p>
+    </div>
+  </div>
+  <script>
+    function onRecaptchaSuccess(token) {
+      document.getElementById('loginForm').submit();
+    }
+  </script>
+</body>
+</html>

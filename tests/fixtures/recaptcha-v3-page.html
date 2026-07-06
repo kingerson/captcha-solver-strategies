@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Order - E-Commerce</title>
+  <script src="https://www.google.com/recaptcha/api.js?render=6LdKlZEpAAAAAMvY9Oq4g8Rk1dNmZvBqJhFW3X2Y"></script>
+</head>
+<body>
+  <div class="checkout-container">
+    <h1>Complete Your Order</h1>
+    <form id="orderForm" method="POST" action="/api/orders">
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div class="item">Widget Pro x2 - $49.98</div>
+        <div class="item">Shipping - $5.99</div>
+        <div class="total">Total: $55.97</div>
+      </div>
+      <div class="payment-info">
+        <label for="card">Card Number</label>
+        <input type="text" id="card" name="card_number" placeholder="4242 4242 4242 4242">
+      </div>
+      <input type="hidden" id="recaptchaToken" name="recaptcha_token">
+      <button type="submit" id="submitOrder">Place Order</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById('submitOrder').addEventListener('click', function(e) {
+      e.preventDefault();
+      grecaptcha.ready(function() {
+        grecaptcha.execute('6LdKlZEpAAAAAMvY9Oq4g8Rk1dNmZvBqJhFW3X2Y', {action: 'submit_order'}).then(function(token) {
+          document.getElementById('recaptchaToken').value = token;
+          document.getElementById('orderForm').submit();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
